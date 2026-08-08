@@ -1,0 +1,56 @@
+# LeapMind 拍照答疑 + AI讲题模块
+
+## 项目简介
+本模块负责拍照答疑功能的后端实现，包括图片上传存储、OCR文字识别、讲题记录管理等功能。
+
+## 技术栈
+- SpringBoot 2.7.15
+- MyBatis-Plus 3.5.3.1
+- MinIO 对象存储
+- 阿里云OCR / 百度OCR（可切换）
+- MySQL 8.0+
+
+## 接口清单
+
+### 1. 图片OCR识别
+- **接口**: `POST /api/ocr/recognize`
+- **参数**: `file` (MultipartFile) - 题目图片
+- **返回**: 识别出的文字内容
+
+### 2. 新增讲题记录
+- **接口**: `POST /api/explain/save`
+- **参数**: 
+  - `file` (MultipartFile) - 题目图片
+  - `userId` (Long) - 用户ID
+  - `questionText` (String) - 题目文本
+- **返回**: 记录ID
+
+### 3. 查询讲题详情
+- **接口**: `GET /api/explain/{explainId}`
+- **参数**: `explainId` (Long) - 记录ID
+- **返回**: 讲题详情
+
+### 4. 讲题历史列表
+- **接口**: `GET /api/explain/history`
+- **参数**:
+  - `pageNum` (Long) - 页码，默认1
+  - `pageSize` (Long) - 每页条数，默认10
+  - `userId` (Long, 可选) - 用户ID
+- **返回**: 分页列表
+
+### 5. 删除讲题记录
+- **接口**: `DELETE /api/explain/{explainId}`
+- **参数**: `explainId` (Long) - 记录ID
+- **返回**: 操作结果
+
+## 数据库
+执行 `src/main/resources/sql/teaching_contents.sql` 建表
+
+## 配置说明
+复制 `application.yml` 并填写真实配置：
+- 数据库连接信息
+- MinIO 地址和密钥
+- OCR 服务商及密钥
+
+## 负责人
+拍照答疑模块 - [你的名字]
