@@ -1,0 +1,17 @@
+package com.leapmind.education;
+
+import org.mybatis.spring.annotation.MapperScan;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+/**
+ * 项目启动类
+ * 拍照答疑 + AI讲题模块
+ */
+@SpringBootApplication
+@MapperScan("com.leapmind.education.mapper")
+public class LeapmindPhotoAiApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(LeapmindPhotoAiApplication.class, args);
+    }
+}
